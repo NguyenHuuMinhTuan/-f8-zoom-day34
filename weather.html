@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .weather-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .weather-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .weather-card h2 {
+            margin: 0 0 12px 0;
+        }
+
+        .weather-card p {
+            margin: 6px 0;
+        }
+
+        select,
+        button {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #6c63ff;
+            color: #fff;
+            border: none;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #574bd6;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        function getWeatherIcon(weather) {
+            if (weather.toLowerCase().includes("nắng")) return "☀️";
+            if (weather.toLowerCase().includes("mưa")) return "🌧️";
+            if (weather.toLowerCase().includes("mây")) return "⛅";
+            return "🌡️";
+        }
+
+        const weatherData = {
+            hanoi: { city: "Hà Nội", temp: 28, weather: "Nắng", humidity: 65 },
+            hcm: { city: "TP.HCM", temp: 32, weather: "Có mây", humidity: 78 },
+            danang: { city: "Đà Nẵng", temp: 30, weather: "Mưa nhẹ", humidity: 82 }
+        };
+
+        function Weather() {
+            const [selected, setSelected] = React.useState("hanoi");
+            const [temp, setTemp] = React.useState(weatherData["hanoi"].temp);
+
+            React.useEffect(() => {
+                setTemp(weatherData[selected].temp);
+            }, [selected]);
+
+            const handleChange = (e) => {
+                setSelected(e.target.value);
+            };
+
+            const handleRefreshTemp = () => {
+                const baseTemp = weatherData[selected].temp;
+                const randomTemp = baseTemp + Math.floor(Math.random() * 11) - 5;
+                setTemp(randomTemp);
+            };
+
+            const info = weatherData[selected];
+
+            return (
+                <div className="container">
+                    <select value={selected} onChange={handleChange}>
+                        {Object.entries(weatherData).map(([key, value]) => (
+                            <option key={key} value={key}>{value.city}</option>
+                        ))}
+                    </select>
+                    <div className="weather-card">
+                        <div className="weather-icon">{getWeatherIcon(info.weather)}</div>
+                        <h2>{info.city}</h2>
+                        <p>Nhiệt độ: {temp}°C</p>
+                        <p>Thời tiết: {info.weather}</p>
+                        <p>Độ ẩm: {info.humidity}%</p>
+                    </div>
+                    <button onClick={handleRefreshTemp}>Làm mới nhiệt độ</button>
+                </div>
+            );
+        }
+        ReactDOM.createRoot(document.getElementById("root")).render(<Weather />);
+    </script>
+</body>
+
+</html>

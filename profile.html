@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #root {
+            width: 400px;
+        }
+
+        .profile-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .profile-card h1 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .profile-card p {
+            margin: 5px 0;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .profile-card p span {
+            font-weight: bold;
+            color: #6c63ff;
+        }
+
+        /* Hiệu ứng khi card xuất hiện */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        function Profile() {
+            const [state, setState] = React.useState({})
+
+            React.useEffect(() => {
+                fetch('https://jsonplaceholder.typicode.com/users/1')
+                    .then(response => response.json())
+                    .then(data => setState(data))
+            }, [])
+
+            return (
+                <div className="profile-card">
+                    <h1>Tên: {state.name}</h1>
+                    <p><span>Username:</span> {state.username}</p>
+                    <p><span>Email:</span> {state.email}</p>
+                    <p><span>Website:</span> {state.website}</p>
+                    <p><span>Địa chỉ:</span> {state.address?.street}, {state.address?.city}</p>
+                </div>
+            )
+        }
+        ReactDOM.render(<Profile />, document.getElementById("root"))
+    </script>
+</body>
+
+</html>

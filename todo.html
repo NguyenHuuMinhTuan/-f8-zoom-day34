@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        let uniqId = 0
+        function TodoApp() {
+            const [inputValue, setInputValue] = React.useState('');
+            const [todos, setTodos] = React.useState([]);
+            const [total, setTotal] = React.useState(0);
+
+            const handleInputChange = (e) => {
+                setInputValue(e.target.value);
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (inputValue.trim()) {
+                    const newTodo = [...todos, {
+                        id: ++uniqId,
+                        text: inputValue,
+                        completed: false
+                    }];
+                    setTodos(newTodo)
+                    setTotal(newTodo.length)
+                    setInputValue('');
+                }
+            };
+
+            const delTodo = (id) => {
+                const delTodo = todos.filter(todo => todo.id !== id)
+                setTodos(delTodo)
+                setTotal(delTodo.length)
+            }
+
+            const compTask = (id) => {
+                setTodos(
+                    todos.map(
+                        todo => todo.id == id ? { ...todo, completed: !todo.completed } : todo
+                    )
+                )
+            }
+
+            return (
+                <div>
+                    <h2>Todo List</h2>
+                    <form onSubmit={handleSubmit}>
+                        <input type="text"
+                            value={inputValue}
+                            onChange={handleInputChange}
+                            placeholder="Vui lòng nhập task mới ..." />
+                        <button type="submit">Thêm task mới </button>
+                        <ul>
+                            {todos.map((val) => (
+                                <li key={val.id}>
+                                    <span className={val.completed ? "completed" : ""}>
+                                        {val.text}
+                                    </span>
+                                    <div className="actions">
+                                        <input
+                                            type="checkbox"
+                                            checked={val.completed}
+                                            onChange={() => compTask(val.id)}
+                                        />
+                                        <button onClick={() => delTodo(val.id)}>Xóa</button>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                        <p>
+                            Tổng task: {total}, 
+                            task đã hoàn thành: {todos.filter(todo => todo.completed).length}, 
+                            task chưa hoàn thành: {todos.filter(todo => !todo.completed).length}
+                        </p>
+                    </form>
+                </div>
+            )
+        }
+        ReactDOM.render(<TodoApp />, document.getElementById("root"))
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        #root {
+            margin-top: 50px;
+            width: 400px;
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #6c63ff;
+            outline: none;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #6c63ff;
+            color: white;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #574bd6;
+            transform: scale(1.05);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+        li:hover {
+            transform: scale(1.02);
+            background: #f0f0ff;
+        }
+
+        span.completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        li button {
+            background: #ff4d4d;
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        li button:hover {
+            background: #e63939;
+        }
+
+        li input[type="checkbox"] {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        p {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            color: #444;
+        }
+    </style>
+</body>
+
+</html>
